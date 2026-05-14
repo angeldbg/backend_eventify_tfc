@@ -1,193 +1,146 @@
-# Backend Eventify
+# Eventify Backend
 
-## Descripción del proyecto
+API REST del proyecto Eventify. Esta parte se encarga de la autenticacion, el catalogo de artistas, la gestion de eventos y la compra de tickets.
 
-Este repositorio tiene el backend de **Eventify**, una aplicación web para gestionar y comprar entradas de eventos musicales. Lo he desarrollado como **TFG del Grado Superior de Desarrollo de Aplicaciones Web (DAW)**.
+Es un backend pensado para un TFG de DAW: la idea principal ha sido separar bien rutas, controladores, modelos y middlewares para que el proyecto sea facil de explicar y mantener.
 
-La idea es ofrecer una API REST que permita:
+## Tecnologias usadas
 
-- Registrar e iniciar sesión de usuarios
-- Consultar artistas y eventos
-- Comprar entradas
-- Consultar las entradas compradas
-- Cancelar tickets
+- Node.js y Express para levantar la API.
+- MongoDB y Mongoose para guardar los datos.
+- JWT para mantener la sesion del usuario.
+- bcryptjs para guardar las contrasenas con hash.
+- Postman para probar los endpoints durante el desarrollo.
 
-El proyecto también incluye autenticación con JWT, conexión con MongoDB y documentación de la API con Swagger.
-
-## Para qué sirve este backend
-
-El backend centraliza toda la lógica de negocio y el acceso a datos. De esta forma el frontend puede consumir la API y mostrar la información al usuario sin tener que tocar la base de datos directamente.
-
-He separado el proyecto por carpetas para que sea más fácil de mantener y de entender. También es la estructura que más se suele ver en proyectos Node.js con Express, así que me pareció la más adecuada.
-
-## Tecnologías utilizadas
-
-- Node.js
-- Express
-- MongoDB
-- Mongoose
-- JWT
-- bcryptjs
-- dotenv
-- Morgan
-- Swagger UI
-
-## Estructura de carpetas
+## Estructura del proyecto
 
 ```text
 backend_eventify/
-|-- node_modules/
 |-- src/
 |   |-- controllers/
-|   |   |-- artist.controller.js
-|   |   |-- auth.controller.js
-|   |   |-- event.controller.js
-|   |   `-- ticket.controller.js
 |   |-- db/
-|   |   `-- db.js
 |   |-- middleware/
-|   |   `-- auth.middleware.js
 |   |-- models/
-|   |   |-- Album.js
-|   |   |-- Artist.js
-|   |   |-- Event.js
-|   |   |-- Song.js
-|   |   |-- Ticket.js
-|   |   `-- User.js
 |   |-- routes/
-|   |   |-- artist.routes.js
-|   |   |-- auth.routes.js
-|   |   |-- event.routes.js
-|   |   `-- ticket.routes.js
-|   |-- concierto.jpg
-|   |-- index.html
-|   |-- script.js
-|   |-- server.js
-|   `-- style.css
-|-- .env
-|-- .gitignore
+|   |-- scripts/
+|   `-- utils/
+|-- .env.example
 |-- eventify.postman_collection.json
-|-- package-lock.json
 |-- package.json
 `-- README.md
 ```
 
-## Qué hace cada carpeta
+Dentro de `src` se organizan las capas principales:
 
-### `src/controllers`
+- `routes`: define las rutas de cada modulo.
+- `controllers`: contiene la logica de cada endpoint.
+- `models`: define los esquemas de MongoDB.
+- `middleware`: agrupa autenticacion, errores y trazabilidad de peticiones.
+- `utils`: funciones de apoyo para validaciones, paginacion y errores.
 
-Aquí está la lógica de cada funcionalidad. Los controladores reciben la petición, trabajan con los modelos y devuelven la respuesta. Los separé del enrutado para no tener todo mezclado en un solo archivo.
-
-### `src/routes`
-
-Define las rutas de la API agrupadas por funcionalidad: autenticación, artistas, eventos y tickets. Gracias a esto el archivo `server.js` queda mucho más limpio.
-
-### `src/models`
-
-Contiene los modelos de Mongoose que representan las colecciones de MongoDB. Aquí se define la estructura de los datos: usuarios, artistas, eventos, tickets...
-
-### `src/middleware`
-
-Guarda middlewares reutilizables. En este caso el de autenticación con JWT, para no repetir esa lógica en cada ruta que la necesite.
-
-### `src/db`
-
-Solo tiene la configuración de la conexión a la base de datos, aislada del resto de la aplicación.
-
-### `src/server.js`
-
-El punto de entrada del backend. Desde aquí se configura Express, se cargan los middlewares, se conecta la base de datos, se registran las rutas y se arranca el servidor.
-
-### Archivos `index.html`, `script.js`, `style.css` y demás
-
-Son archivos que usé como apoyo o para hacer pruebas durante el desarrollo. No son parte de la API en sí, pero los dejé porque me fueron útiles en distintas fases del proyecto.
-
-## Variables de entorno
-
-Hay que crear un archivo `.env` en la raíz del backend con algo así:
-
-```env
-PORT=3000
-MONGODB_URI=mongodb://127.0.0.1:27017/eventify
-JWT_SECRET=clave_super_secreta
-```
-
-- `PORT`: puerto en el que corre el servidor
-- `MONGODB_URI`: cadena de conexión a MongoDB
-- `JWT_SECRET`: clave para firmar y verificar los tokens JWT
-
-## Instalación
+## Instalacion
 
 ```bash
-git clone https://github.com/angeldbg/backend_eventify.git
 cd backend_eventify
 npm install
 ```
 
-Después hay que crear el `.env` con las variables de arriba.
+## Variables de entorno
 
-## Cómo arrancarlo
+Crea un archivo `.env` en la raiz del backend usando `.env.example` como guia.
 
-En modo desarrollo:
+```env
+PORT=3000
+MONGODB_URI=mongodb://127.0.0.1:27017/eventify
+JWT_SECRET=replace_with_a_long_secret_key
+ADMIN_EMAIL=admin@eventify.com
+```
+
+Notas:
+
+- `.env` no se sube al repositorio.
+- `.env.example` se queda para que se vea la configuracion necesaria.
+
+## Arranque
+
+Modo desarrollo:
 
 ```bash
 npm run dev
 ```
 
-En modo normal:
+Modo normal:
 
 ```bash
 npm start
 ```
 
-Si todo va bien, en la consola debería aparecer algo así:
+## Funcionalidades principales
+
+- Registro y login de usuarios.
+- Perfil de usuario y cambio de contrasena.
+- Guardado de eventos favoritos.
+- Consulta de artistas y eventos con filtros.
+- Compra y cancelacion de tickets.
+- Cupon `WELCOME10` para la primera compra.
+- Historial basico de cambios en eventos.
+- Paginacion en endpoints de eventos y artistas.
+- Panel admin para artistas, eventos, albumes, canciones, tickets e indicadores.
+
+## Rutas principales
+
+| Modulo | Ruta base | Descripcion |
+| --- | --- | --- |
+| Auth | `/api/auth` | Registro, login, perfil, contrasena y favoritos |
+| Artists | `/api/artists` | Listado, detalle y CRUD admin de artistas, albumes y canciones |
+| Events | `/api/events` | Listado, detalle, filtros y CRUD admin de eventos |
+| Tickets | `/api/tickets` | Presupuesto, compra, cancelacion e historial de tickets |
+| Admin | `/api/admin` | Dashboard de indicadores para administradores |
+
+## Pruebas con Postman
+
+Se incluye una coleccion de Postman:
+
+- `eventify.postman_collection.json`
+
+Flujo que suelo seguir para probar:
+
+1. Ejecutar `Auth - Register user`.
+2. Ejecutar `Auth - Login user` y guardar `token`.
+3. Registrar o iniciar sesion como admin y guardar `adminToken`.
+4. Probar endpoints de usuario y admin.
+
+Variables de coleccion recomendadas:
+
+- `baseUrl`: `http://localhost:3000/api`
+- `token`: token de usuario
+- `adminToken`: token admin
+- `artistId`, `eventId`, `albumId`, `songId`, `ticketId`
+
+## Scripts utiles del proyecto
 
 ```bash
-MongoDB conectado en localhost
-Servidor corriendo en puerto 3000
-Swagger UI disponible en http://localhost:3000/api-docs
+npm run check:validations
+npm run check:endpoints
+npm run seed:rawayana
+npm run seed:rawayana-songs
+npm run seed:catalog
 ```
 
-## Endpoints principales
+## Respuesta de error estandar
 
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/profile`
-- `GET /api/artists`
-- `POST /api/artists`
-- `GET /api/events`
-- `POST /api/events`
-- `GET /api/events/:id`
-- `GET /api/events/artist/:artistId`
-- `POST /api/tickets/buy`
-- `GET /api/tickets/my-tickets`
-- `PATCH /api/tickets/cancel/:id`
+La API intenta devolver siempre los errores con el mismo formato para que sea mas facil depurar:
 
-## Documentación con Swagger
-
-Una vez arrancado el servidor, la documentación de la API está disponible en:
-
-```text
-http://localhost:3000/api-docs
+```json
+{
+  "success": false,
+  "message": "Mensaje en espanol",
+  "errorCode": "ERROR_CODE",
+  "requestId": "uuid"
+}
 ```
 
-Me ha resultado muy útil para probar endpoints sin depender siempre de Postman.
+## Observaciones
 
-## Por qué tomé estas decisiones
-
-- **Express** porque es sencillo y más que suficiente para una API REST de este tamaño.
-- **MongoDB** porque me permitía trabajar de forma flexible con los datos sin tener que definir un esquema rígido desde el principio.
-- **JWT** porque es una forma bastante estándar de gestionar la autenticación en APIs REST.
-- La separación en rutas, controladores, modelos y middleware la hice para que el código fuera más fácil de leer y de tocar sin romper otras partes.
-
-## Cosas que mejoraría
-
-- Añadir validaciones más completas en las entradas de datos
-- Mejorar el manejo de errores
-- Escribir tests automáticos
-- Sacar los archivos de prueba del backend para que no se mezclen con la API
-- Desplegar la API en un servidor real
-
-## Conclusión
-
-Con este proyecto he intentado construir una base funcional para Eventify aplicando cosas que he ido aprendiendo a lo largo del ciclo: desarrollo de APIs, autenticación, conexión con bases de datos y organización del código. No es perfecto, pero creo que refleja bien lo que he aprendido y el objetivo de crear algo real y funcional como trabajo final.
+- No se ha anadido un sistema de tests avanzado porque el alcance del TFG se ha centrado en el flujo funcional.
+- La coleccion de Postman sirve como apoyo para validar los casos principales.

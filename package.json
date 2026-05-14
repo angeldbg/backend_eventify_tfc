@@ -1,14 +1,27 @@
 {
   "name": "backend-eventify",
   "version": "1.0.0",
-  "description": "API REST para la gestión y compra de entradas de eventos musicales",
+  "description": "REST API para gestionar artistas, eventos y compra de tickets",
   "main": "src/server.js",
   "type": "module",
   "scripts": {
     "dev": "nodemon --dns-result-order=ipv4first src/server.js",
-    "start": "node --dns-result-order=ipv4first src/server.js"
+    "start": "node --dns-result-order=ipv4first src/server.js",
+    "seed:rawayana": "node src/scripts/seedRawayana.js",
+    "seed:rawayana-songs": "node src/scripts/seedRawayanaSongs.js",
+    "seed:catalog": "node src/scripts/seedLargeCatalog.js",
+    "seed:catalog-youtube-real": "node src/scripts/seedCatalogYoutubeReal.js",
+    "seed:update-artist-images": "node src/scripts/updateArtistImages.js",
+    "seed:update-event-images": "node src/scripts/updateEventImagesFromArtists.js",
+    "check:validations": "node src/scripts/checkValidations.js",
+    "check:endpoints": "node src/scripts/checkEndpoints.js"
   },
-  "keywords": ["eventify", "api", "express", "mongodb"],
+  "keywords": [
+    "eventify",
+    "api",
+    "express",
+    "mongodb"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -18,10 +31,7 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.1.0",
-    "mongoose": "^9.2.1",
-    "morgan": "^1.10.1",
-    "swagger-autogen": "^2.23.7",
-    "swagger-ui-express": "^5.0.1"
+    "mongoose": "^9.2.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

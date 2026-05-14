@@ -1,14 +1,36 @@
 import jwt from 'jsonwebtoken';
+import AppError from '../utils/AppError.js';
+import User from '../models/User.js';
 
-export const authMiddleware = (req, res, next) => {
-    const token = req.headers.authorization?.split(' ')[1];
-    if (!token) return res.status(401).json({ message: 'No autorizado' });
+export const authMiddleware = (req, _res, next) => {
+    const authorizationHeader = req.headers.authorization;
+    const token = authorizationHeader?.startsWith('Bearer ')
+        ? authorizationHeader.split(' ')[1]
+        : null;
 
+    if (!token) {
+        return next(new AppError('No autorizado', 401, 'AUTH_MISSING_TOKEN'));
+    }
+
+    const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decodedToken;
+    next();
+};
+
+export const requireAdmin = async (req, _res, next) => {
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        req.user = decoded; // lo guardo en req para usarlo en los controladores
+        if (!req.user?.id) {
+            return next(new AppError('No autorizado', 401, 'AUTH_MISSING_USER'));
+        }
+
+        // Validamos contra base de datos para evitar fallos por tokens antiguos.
+        const user = await User.findById(req.user.id).select('role');
+        if (!user || user.role !== 'admin') {
+            return next(new AppError('Acceso restringido a administradores', 403, 'FORBIDDEN_ADMIN_ONLY'));
+        }
+
         next();
-    } catch {
-        res.status(401).json({ message: 'Token inválido' });
+    } catch (error) {
+        next(error);
     }
 };

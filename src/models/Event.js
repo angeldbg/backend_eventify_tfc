@@ -1,4 +1,13 @@
 import mongoose from 'mongoose';
+import { DEFAULT_EVENT_IMAGE } from '../utils/defaults.js';
+
+const eventChangeSchema = new mongoose.Schema({
+    action: { type: String, enum: ['created', 'updated'], required: true },
+    byUser: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    byName: { type: String, required: true },
+    at: { type: Date, default: Date.now },
+    changes: { type: [String], default: [] }
+}, { _id: false });
 
 const eventSchema = new mongoose.Schema({
     artist: { type: mongoose.Schema.Types.ObjectId, ref: 'Artist', required: true },
@@ -12,7 +21,10 @@ const eventSchema = new mongoose.Schema({
     availableTickets: { type: Number, required: true },
     price: { type: Number, required: true },
     tour: { type: String },
-    image: { type: String },
+    image: { type: String, default: DEFAULT_EVENT_IMAGE },
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    changeHistory: { type: [eventChangeSchema], default: [] }
 }, { timestamps: true });
 
 export default mongoose.model('Event', eventSchema);

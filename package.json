@@ -7,12 +7,6 @@
   "scripts": {
     "dev": "nodemon --dns-result-order=ipv4first src/server.js",
     "start": "node --dns-result-order=ipv4first src/server.js",
-    "seed:rawayana": "node src/scripts/seedRawayana.js",
-    "seed:rawayana-songs": "node src/scripts/seedRawayanaSongs.js",
-    "seed:catalog": "node src/scripts/seedLargeCatalog.js",
-    "seed:catalog-youtube-real": "node src/scripts/seedCatalogYoutubeReal.js",
-    "seed:update-artist-images": "node src/scripts/updateArtistImages.js",
-    "seed:update-event-images": "node src/scripts/updateEventImagesFromArtists.js",
     "check:validations": "node src/scripts/checkValidations.js",
     "check:endpoints": "node src/scripts/checkEndpoints.js"
   },

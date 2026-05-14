@@ -22,7 +22,7 @@ backend_eventify/
 |   |-- middleware/
 |   |-- models/
 |   |-- routes/
-|   |-- scripts/
+|   |-- scripts/ (solo comprobaciones manuales)
 |   `-- utils/
 |-- .env.example
 |-- eventify.postman_collection.json
@@ -122,9 +122,6 @@ Variables de coleccion recomendadas:
 ```bash
 npm run check:validations
 npm run check:endpoints
-npm run seed:rawayana
-npm run seed:rawayana-songs
-npm run seed:catalog
 ```
 
 ## Respuesta de error estandar
